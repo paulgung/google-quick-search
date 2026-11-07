@@ -18,6 +18,8 @@
   };
 
   const enabledInput = document.getElementById('enabled');
+  const allowInputsInput = document.getElementById('allow-inputs');
+  const openInBackgroundInput = document.getElementById('open-in-background');
   const errorEl = document.getElementById('error');
   const statusEl = document.getElementById('status');
   const resetButton = document.getElementById('reset');
@@ -31,6 +33,16 @@
 
   enabledInput.addEventListener('change', () => {
     settings.enabled = enabledInput.checked;
+    persist();
+  });
+
+  allowInputsInput.addEventListener('change', () => {
+    settings.allowInputs = allowInputsInput.checked;
+    persist();
+  });
+
+  openInBackgroundInput.addEventListener('change', () => {
+    settings.openInBackground = openInBackgroundInput.checked;
     persist();
   });
 
@@ -165,6 +177,8 @@
 
   function render() {
     enabledInput.checked = settings.enabled;
+    allowInputsInput.checked = settings.allowInputs;
+    openInBackgroundInput.checked = settings.openInBackground;
     for (const action of ACTIONS) {
       renderRecorder(action);
     }

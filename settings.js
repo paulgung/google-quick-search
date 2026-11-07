@@ -4,6 +4,8 @@
 
   const DEFAULT_SETTINGS = Object.freeze({
     enabled: true,
+    allowInputs: false,
+    openInBackground: true,
     shortcuts: Object.freeze({
       search: Object.freeze({ key: 's', ctrl: false, alt: false, shift: false, meta: false }),
       askGemini: Object.freeze({ key: 'a', ctrl: false, alt: false, shift: false, meta: false })
@@ -71,7 +73,12 @@
       }
     }
 
-    return { enabled: source.enabled !== false, shortcuts };
+    return {
+      enabled: source.enabled !== false,
+      allowInputs: source.allowInputs === true,
+      openInBackground: source.openInBackground !== false,
+      shortcuts
+    };
   }
 
   function matchesShortcut(event, shortcut) {

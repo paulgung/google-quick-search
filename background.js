@@ -1,5 +1,6 @@
 const GOOGLE_SEARCH_URL = 'https://www.google.com/search?q=';
 const GEMINI_URL = 'https://gemini.google.com/app?q=';
+const SETTINGS_KEY = 'settings';
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   handleMessage(message)
@@ -22,8 +23,10 @@ async function handleMessage(message) {
   }
 }
 
-function openTab(url) {
-  return chrome.tabs.create({ url, active: true });
+async function openTab(url) {
+  const data = await chrome.storage.sync.get(SETTINGS_KEY);
+  const openInBackground = data[SETTINGS_KEY]?.openInBackground !== false;
+  return chrome.tabs.create({ url, active: !openInBackground });
 }
 
 chrome.action.onClicked.addListener(() => {

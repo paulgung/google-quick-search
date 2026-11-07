@@ -41,6 +41,7 @@
   function getSelectedText() {
     const active = document.activeElement;
     if (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement) {
+      if (!settings.allowInputs) return '';
       const { selectionStart, selectionEnd, value } = active;
       if (typeof selectionStart === 'number' && typeof selectionEnd === 'number' && selectionEnd > selectionStart) {
         return value.slice(selectionStart, selectionEnd).trim();
@@ -48,9 +49,17 @@
       return '';
     }
 
+    if (!settings.allowInputs && document.designMode === 'on') return '';
+
     const selection = window.getSelection();
     if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return '';
+    if (!settings.allowInputs && isEditableNode(selection.anchorNode)) return '';
     return selection.toString().trim();
+  }
+
+  function isEditableNode(node) {
+    const element = node?.nodeType === Node.ELEMENT_NODE ? node : node?.parentElement;
+    return Boolean(element?.closest('[contenteditable]')?.isContentEditable);
   }
 
   function send(message) {
