@@ -1,4 +1,5 @@
 const GOOGLE_SEARCH_URL = 'https://www.google.com/search?q=';
+const BING_SEARCH_URL = 'https://cn.bing.com/search?q=';
 const GEMINI_URL = 'https://gemini.google.com/app?q=';
 const SETTINGS_KEY = 'settings';
 
@@ -16,6 +17,9 @@ async function handleMessage(message) {
   switch (message?.type) {
     case 'google-search':
       await openTab(GOOGLE_SEARCH_URL + encodeURIComponent(message.text));
+      return;
+    case 'bing-search':
+      await openTab(BING_SEARCH_URL + encodeURIComponent(message.text) + '&ensearch=1&setlang=en');
       return;
     case 'ask-gemini':
       await openTab(GEMINI_URL + encodeURIComponent(message.text));

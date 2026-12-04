@@ -18,6 +18,7 @@
 
   const handlers = {
     search: (text) => send({ type: 'google-search', text }),
+    bingSearch: (text) => send({ type: 'bing-search', text }),
     askGemini: (text) => send({ type: 'ask-gemini', text })
   };
 

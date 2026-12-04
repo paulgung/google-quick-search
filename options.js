@@ -14,6 +14,7 @@
 
   const ACTION_LABELS = {
     search: 'Search Google',
+    bingSearch: 'Search Bing (English)',
     askGemini: 'Ask Gemini'
   };
 

@@ -1,6 +1,6 @@
 (() => {
   const SETTINGS_KEY = 'settings';
-  const ACTIONS = ['search', 'askGemini'];
+  const ACTIONS = ['search', 'bingSearch', 'askGemini'];
 
   const DEFAULT_SETTINGS = Object.freeze({
     enabled: true,
@@ -8,7 +8,8 @@
     openInBackground: true,
     shortcuts: Object.freeze({
       search: Object.freeze({ key: 's', ctrl: false, alt: false, shift: false, meta: false }),
-      askGemini: Object.freeze({ key: 'a', ctrl: false, alt: false, shift: false, meta: false })
+      bingSearch: Object.freeze({ key: 'a', ctrl: false, alt: false, shift: false, meta: false }),
+      askGemini: Object.freeze({ key: 'g', ctrl: false, alt: false, shift: false, meta: false })
     })
   });
 

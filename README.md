@@ -4,7 +4,9 @@ A Chrome (Manifest V3) extension that acts on the text you select. Highlight any
 phrase on a page, then press a shortcut:
 
 - **S** — search the selection on Google in a new tab (background by default).
-- **A** — open Gemini in a new tab with the selection filled in as your prompt
+- **A** — search the selection on Bing in a new tab with English results
+  (`cn.bing.com`, background by default). Useful where Google is unavailable.
+- **G** — open Gemini in a new tab with the selection filled in as your prompt
   (background by default).
 
 Both shortcuts are customizable, and the extension can be disabled at any time.
@@ -37,10 +39,10 @@ Open the options page from the toolbar icon:
 - **Allow in text fields** (off by default) also triggers for selections in inputs,
   textareas, and editable content.
 - **Open results in the background** (on by default) keeps the current page focused.
-  Turn it off to switch to the Google or Gemini tab automatically.
+  Turn it off to switch to the Google, Bing, or Gemini tab automatically.
 - Changes save automatically and sync through Chrome.
 
-Defaults: **S** for Search Google, **A** for Ask Gemini.
+Defaults: **S** for Search Google, **A** for Search Bing (English), **G** for Ask Gemini.
 
 ## Notes
 
