@@ -20,6 +20,7 @@
 
   const enabledInput = document.getElementById('enabled');
   const allowInputsInput = document.getElementById('allow-inputs');
+  const definitionFirstInput = document.getElementById('definition-first');
   const openInBackgroundInput = document.getElementById('open-in-background');
   const errorEl = document.getElementById('error');
   const statusEl = document.getElementById('status');
@@ -39,6 +40,11 @@
 
   allowInputsInput.addEventListener('change', () => {
     settings.allowInputs = allowInputsInput.checked;
+    persist();
+  });
+
+  definitionFirstInput.addEventListener('change', () => {
+    settings.definitionFirst = definitionFirstInput.checked;
     persist();
   });
 
@@ -179,6 +185,7 @@
   function render() {
     enabledInput.checked = settings.enabled;
     allowInputsInput.checked = settings.allowInputs;
+    definitionFirstInput.checked = settings.definitionFirst;
     openInBackgroundInput.checked = settings.openInBackground;
     for (const action of ACTIONS) {
       renderRecorder(action);

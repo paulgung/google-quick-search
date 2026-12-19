@@ -38,6 +38,8 @@ Open the options page from the toolbar icon:
 - Duplicate shortcuts are rejected.
 - **Allow in text fields** (off by default) also triggers for selections in inputs,
   textareas, and editable content.
+- **Definition-first search** (off by default) appends `+definition` to Google and Bing
+  searches so the word's definition appears first.
 - **Open results in the background** (on by default) keeps the current page focused.
   Turn it off to switch to the Google, Bing, or Gemini tab automatically.
 - Changes save automatically and sync through Chrome.

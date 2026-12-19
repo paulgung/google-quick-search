@@ -6,6 +6,7 @@
     enabled: true,
     allowInputs: false,
     openInBackground: true,
+    definitionFirst: false,
     shortcuts: Object.freeze({
       search: Object.freeze({ key: 's', ctrl: false, alt: false, shift: false, meta: false }),
       bingSearch: Object.freeze({ key: 'a', ctrl: false, alt: false, shift: false, meta: false }),
@@ -78,6 +79,7 @@
       enabled: source.enabled !== false,
       allowInputs: source.allowInputs === true,
       openInBackground: source.openInBackground !== false,
+      definitionFirst: source.definitionFirst === true,
       shortcuts
     };
   }
